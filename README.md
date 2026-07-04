@@ -1,7 +1,8 @@
 # FUTURE_CS_01 - Basic Vulnerability Assessment
 
 ## Objective
-Perform a basic vulnerability assessment using Nmap and OWASP ZAP on a publicly available website.
+
+Perform a basic vulnerability assessment on a publicly accessible website using Nmap and OWASP ZAP.
 
 ---
 
@@ -30,23 +31,24 @@ Command used:
 nmap -Pn -F owasp.org -oN evidence/nmap/scan01.txt
 ```
 
-Result:
+Findings:
+
 - Host was reachable.
 - Open ports discovered:
   - 80 (HTTP)
   - 443 (HTTPS)
-  - 8080
-  - 8443
+  - 8080 (HTTP Proxy)
+  - 8443 (HTTPS Alternate)
 
 ---
 
 ### 2. Passive Vulnerability Assessment (OWASP ZAP)
 
-Performed passive scanning while browsing the website.
+Performed a passive vulnerability assessment while browsing the website using OWASP ZAP.
 
 Observed alerts included:
 
-- Content Security Policy Issues
+- Content Security Policy (CSP) Issues
 - Missing Anti-clickjacking Header
 - Cookie Security Flags
 - Cross-Domain Misconfiguration
@@ -58,7 +60,7 @@ No active attacks were performed.
 
 ## Project Structure
 
-```
+```text
 FUTURE_CS_01/
 │
 ├── evidence/
@@ -74,17 +76,17 @@ FUTURE_CS_01/
 
 ### Nmap
 
-- evidence/nmap/scan01.txt
-- screenshots/nmap/nmap_scan.png
+- `evidence/nmap/scan01.txt`
+- `screenshots/nmap/nmap_scan.png`
 
 ### OWASP ZAP
 
-- reports/zap_report.html
-- reports/OWASP Passive Vulnerability Assessment.csv
-- screenshots/zap/ZAP_1.png
+- `reports/zap_report.html`
+- `reports/OWASP Passive Vulnerability Assessment.csv`
+- `screenshots/zap/ZAP_1.png`
 
 ---
 
 ## Disclaimer
 
-This assessment was performed only on publicly accessible resources for educational purposes.
+This assessment was performed on a publicly accessible website for educational and learning purposes only. No active attacks or unauthorized exploitation were performed.
